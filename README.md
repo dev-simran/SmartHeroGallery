@@ -1,97 +1,158 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# SmartHeroGallery — Alive Take-Home Assignment
 
-# Getting Started
+A React Native CLI app that renders a smart, horizontally-paginated hero gallery for an experience page.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+---
 
-## Step 1: Start Metro
+## Tech Stack
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+- React Native 0.76 (CLI)
+- TypeScript
+- react-native-video ^6.7.2
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+---
 
-```sh
-# Using npm
-npm start
+## Setup & Run
 
-# OR using Yarn
-yarn start
+### Prerequisites
+
+- Node >= 18
+- Android Studio + Android SDK
+- Xcode (iOS only)
+- CocoaPods (iOS only)
+
+### Install
+
+```bash
+npm install
+
+# iOS only
+cd ios && pod install && cd ..
 ```
 
-## Step 2: Build and run your app
+### Run
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+```bash
+# Android
+npx react-native run-android
 
-### Android
-
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
+# iOS
+npx react-native run-ios
 ```
 
-### iOS
+### Tests
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
+```bash
+npm test
 ```
 
-Then, and every time you update your native dependencies, run:
+---
 
-```sh
-bundle exec pod install
+## Project Structure
+
+```
+src/
+├── components/
+│   ├── SmartHeroGallery.tsx   # Main orchestrator
+│   ├── GalleryPage.tsx        # 2-column page layout
+│   ├── ProgressiveImage.tsx   # preview → processed → original
+│   ├── VideoTile.tsx          # Video with poster + retry
+│   ├── FullScreenModal.tsx    # Carousel modal with zoom
+│   └── PageIndicator.tsx      # Dot page indicator
+├── hooks/
+│   └── useGallery.ts          # API fetch with mock fallback
+├── utils/
+│   ├── buildPages.ts          # Core page-building logic
+│   └── cdn.ts                 # CDN URL builders
+├── types/index.ts
+└── constants/index.ts
+__tests__/
+└── buildPages.test.ts
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+---
 
-```sh
-# Using npm
-npm run ios
+## buildPages Logic
 
-# OR using Yarn
-yarn ios
-```
+`buildPages(items, { lookahead? })` is a **pure, deterministic function**.
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+### Order preservation
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+Items stay in API order. The only reordering happens when a video is pulled forward (up to `lookahead: 12` positions) to fill Column 1.
 
-## Step 3: Modify your app
+### Video selection per page
 
-Now that you have successfully run the app, let's make changes!
+For each page, scan the next `lookahead` items and pick the video with `abs(aspectRatio - 0.5625)` closest to zero (9:16 target). Tie-break: earlier in list wins.
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+### Fill order
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+| Column 1 (left)        | Column 2 top | Column 2 bottom                      |
+| ---------------------- | ------------ | ------------------------------------ |
+| Best video (preferred) | Image        | Image                                |
+| Image (no video left)  | Image        | Image                                |
+| Any item               | Image        | Video (fallback if images exhausted) |
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+---
 
-## Congratulations! :tada:
+## Media Loading & Fallbacks
 
-You've successfully run and modified your React Native App. :partying_face:
+### Images (`ProgressiveImage.tsx`)
 
-### Now what?
+1. Blurred **preview** placeholder loads first (`/processed/preview/`)
+2. **Processed mobile** image fades in on top
+3. On error → falls back to **original** CDN path
+4. No HEAD requests — all fallback via `onError`
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+### Videos (`VideoTile.tsx`)
 
-# Troubleshooting
+1. **Poster thumbnail** shown immediately (preview → processed → original)
+2. Video downloads in background, poster stays visible
+3. Processed video fails → retries with **original** path
+4. Both fail → **"Tap to retry"** overlay shown
+5. Autoplay muted, loops
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+---
 
-# Learn More
+## Smart Cover Rule
 
-To learn more about React Native, take a look at the following resources:
+All tiles use `resizeMode="cover"`. React Native's cover mode scales uniformly until both dimensions fill the container, cropping only the overflow on **one axis** — whichever is longer. This satisfies the "crop mainly on one axis" requirement by design.
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+---
+
+## Performance
+
+| Concern                   | Solution                                                               |
+| ------------------------- | ---------------------------------------------------------------------- |
+| 100+ items smooth scroll  | `FlatList` + `pagingEnabled` + `getItemLayout` (no layout measurement) |
+| Reduced re-renders        | `React.memo` on all tile/page components                               |
+| Stable callbacks          | `useCallback` with correct deps throughout                             |
+| Video resource management | `isVisible` prop pauses video when page scrolls off screen             |
+| Page building             | `buildPages` runs in `useMemo`, pure function with no side effects     |
+| Android optimization      | `removeClippedSubviews`, `maxToRenderPerBatch=3`, `windowSize=5`       |
+
+---
+
+## Extras Completed
+
+| Extra                           | Details                                                     |
+| ------------------------------- | ----------------------------------------------------------- |
+| ✅ Extra 2: Viewability control | Videos pause when their page is not visible (60% threshold) |
+| ✅ Extra 3: Unit tests          | 7 tests in `__tests__/buildPages.test.ts`                   |
+| ✅ Extra 4: Page indicator      | Animated pill-dot indicator below gallery                   |
+
+---
+
+## API Note
+
+The specified endpoint (`dev.iamalive.app/...`) returns `{"data": null}` at time of submission — confirmed via direct curl. The app automatically falls back to representative mock data matching the documented `GalleryItem[]` schema. All layout, scrolling, and interaction logic works correctly and will display real data as soon as the API is active.
+
+---
+
+## What I'd Improve With More Time
+
+1. **Image prefetching** (Extra 1) — `Image.prefetch()` for page N+1 images on scroll
+2. **Shared element transition** — animate tile expanding into full-screen modal
+3. **Skeleton loaders** — shimmer placeholders before images load
+4. **Accessibility** — `accessibilityLabel` from `alt` text, `accessibilityRole="button"`
+5. **Error boundary** — prevent one bad tile from crashing the screen
+6. **Orientation support** — adapt gallery height via `useWindowDimensions`
