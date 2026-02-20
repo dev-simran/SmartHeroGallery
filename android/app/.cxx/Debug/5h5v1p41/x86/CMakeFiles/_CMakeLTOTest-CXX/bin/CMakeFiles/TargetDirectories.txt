@@ -1,0 +1,4 @@
+/Users/simran/SmartHeroGallery/android/app/.cxx/Debug/5h5v1p41/x86/CMakeFiles/_CMakeLTOTest-CXX/bin/CMakeFiles/foo.dir
+/Users/simran/SmartHeroGallery/android/app/.cxx/Debug/5h5v1p41/x86/CMakeFiles/_CMakeLTOTest-CXX/bin/CMakeFiles/boo.dir
+/Users/simran/SmartHeroGallery/android/app/.cxx/Debug/5h5v1p41/x86/CMakeFiles/_CMakeLTOTest-CXX/bin/CMakeFiles/edit_cache.dir
+/Users/simran/SmartHeroGallery/android/app/.cxx/Debug/5h5v1p41/x86/CMakeFiles/_CMakeLTOTest-CXX/bin/CMakeFiles/rebuild_cache.dir

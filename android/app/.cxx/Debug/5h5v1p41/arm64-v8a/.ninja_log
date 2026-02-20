@@ -1,0 +1,17 @@
+# ninja log v5
+384	8048	1771564443796971322	safeareacontext_autolinked_build/CMakeFiles/react_codegen_safeareacontext.dir/Users/simran/SmartHeroGallery/node_modules/react-native-safe-area-context/common/cpp/react/renderer/components/safeareacontext/RNCSafeAreaViewShadowNode.cpp.o	492d9531b21a662c
+382	5548	1771564441274274899	safeareacontext_autolinked_build/CMakeFiles/react_codegen_safeareacontext.dir/Users/simran/SmartHeroGallery/node_modules/react-native-safe-area-context/android/build/generated/source/codegen/jni/safeareacontext-generated.cpp.o	d171fd08ce3ec129
+382	3543	1771564439277534277	safeareacontext_autolinked_build/CMakeFiles/react_codegen_safeareacontext.dir/Users/simran/SmartHeroGallery/node_modules/react-native-safe-area-context/android/build/generated/source/codegen/jni/react/renderer/components/safeareacontext/States.cpp.o	cfccdc0a965d2526
+383	7293	1771564443027924807	safeareacontext_autolinked_build/CMakeFiles/react_codegen_safeareacontext.dir/Users/simran/SmartHeroGallery/node_modules/react-native-safe-area-context/android/build/generated/source/codegen/jni/react/renderer/components/safeareacontext/ShadowNodes.cpp.o	af301f071ade07db
+384	6813	1771564442552447235	safeareacontext_autolinked_build/CMakeFiles/react_codegen_safeareacontext.dir/Users/simran/SmartHeroGallery/node_modules/react-native-safe-area-context/common/cpp/react/renderer/components/safeareacontext/RNCSafeAreaViewState.cpp.o	54cb5bf39fb7d87b
+383	6594	1771564442319319166	CMakeFiles/appmodules.dir/OnLoad.cpp.o	69e57e5cc33aaa0b
+383	7673	1771564443408779000	safeareacontext_autolinked_build/CMakeFiles/react_codegen_safeareacontext.dir/Users/simran/SmartHeroGallery/node_modules/react-native-safe-area-context/android/build/generated/source/codegen/jni/react/renderer/components/safeareacontext/Props.cpp.o	8c28a94d6a6267f9
+383	4554	1771564440285921734	safeareacontext_autolinked_build/CMakeFiles/react_codegen_safeareacontext.dir/Users/simran/SmartHeroGallery/node_modules/react-native-safe-area-context/android/build/generated/source/codegen/jni/react/renderer/components/safeareacontext/EventEmitters.cpp.o	1cb0fb555541bce5
+383	7952	1771564443694895773	safeareacontext_autolinked_build/CMakeFiles/react_codegen_safeareacontext.dir/Users/simran/SmartHeroGallery/node_modules/react-native-safe-area-context/android/build/generated/source/codegen/jni/react/renderer/components/safeareacontext/ComponentDescriptors.cpp.o	e6101aa039820050
+1	16	0	/Users/simran/SmartHeroGallery/android/app/.cxx/Debug/5h5v1p41/arm64-v8a/CMakeFiles/cmake.verify_globs	73ec7d11ebff79f6
+86	2302	1771565673964240441	build.ninja	898ee6a0713939bb
+0	39	0	clean	faf9abea3197bab2
+383	8272	1771564444013064995	CMakeFiles/appmodules.dir/Users/simran/SmartHeroGallery/android/app/build/generated/autolinking/src/main/jni/autolinking.cpp.o	59f7084920822749
+8382	8452	1771564444204942225	/Users/simran/SmartHeroGallery/android/app/build/intermediates/cxx/Debug/5h5v1p41/obj/arm64-v8a/libappmodules.so	4dc69842cd40ddf6
+8048	8382	1771564444118303813	/Users/simran/SmartHeroGallery/android/app/build/intermediates/cxx/Debug/5h5v1p41/obj/arm64-v8a/libreact_codegen_safeareacontext.so	e455f9a76ec3a437
+1	23	0	/Users/simran/SmartHeroGallery/android/app/.cxx/Debug/5h5v1p41/arm64-v8a/CMakeFiles/cmake.verify_globs	73ec7d11ebff79f6
